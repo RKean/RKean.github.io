@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f2ea">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Explore the furnished Type B home design in an interactive 3D model.">
+  <title>Type B Home · 3D Tour</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./home.css">
+  <script type="module" src="./home.mjs"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <a href="../" class="back" aria-label="Back to RKean’s portfolio">← RKean</a>
+      <span class="badge">DESIGN STUDY / 05</span>
+    </header>
+    <div class="intro">
+      <p class="eyebrow"><span></span> INTERACTIVE ARCHITECTURAL MODEL</p>
+      <h1>Type B <i>Home</i></h1>
+      <p class="lede">Step inside the furnished layout, or look down from above to see how the rooms fit together.</p>
+    </div>
+    <section aria-label="Type B interactive 3D model" class="experience">
+      <div class="stage">
+        <img id="poster" class="poster" src="./overview.webp" alt="Angled overhead view of the furnished Type B home">
+        <model-viewer id="house" alt="Interactive furnished Type B home. Use the view buttons to jump between rooms."
+          camera-controls touch-action="pan-y" environment-image="neutral" tone-mapping="neutral"
+          exposure="1.07" shadow-intensity="0.9" shadow-softness="0.68"
+          camera-target="4.19m 0.75m -5.55m" camera-orbit="36deg 45deg 20m"
+          min-camera-orbit="auto 0deg 1.3m" max-camera-orbit="auto 86deg 30m"
+          field-of-view="37deg" min-field-of-view="26deg" max-field-of-view="60deg"
+          interpolation-decay="115" interaction-prompt="none"
+          hidden></model-viewer>
+        <div class="stage-label" aria-hidden="true"><b>FIG. 01</b> <span>TYPE B / V5</span></div>
+        <div class="action" id="action">
+          <button id="launch" type="button">Explore in 3D <span aria-hidden="true">↗</span></button>
+          <p role="status" id="status"></p>
+        </div>
+        <button class="fullscreen" id="fullscreen" type="button" title="Toggle full screen" aria-label="Enter full screen" hidden>⛶</button>
+        <noscript><p class="noscript">The preview is shown above. Enable JavaScript to explore in 3D.</p></noscript>
+      </div>
+      <div class="toolbar">
+        <div class="views" role="group" aria-label="Camera views">
+          <button type="button" data-view="overview" aria-pressed="true" disabled>Overview</button>
+          <button type="button" data-view="plan" aria-pressed="false" disabled>Floor plan</button>
+          <button type="button" data-view="living" aria-pressed="false" disabled>Living &amp; dining</button>
+          <button type="button" data-view="kitchen" aria-pressed="false" disabled>Kitchen</button>
+          <button type="button" data-view="bedroom" aria-pressed="false" disabled>Main bedroom</button>
+        </div>
+        <span class="hint">Drag to orbit · scroll or pinch to zoom</span>
+      </div>
+    </section>
+    <footer><span>TYPE B <b>·</b> MODEL V5</span><span>Interactive design study, not a construction drawing.</span></footer>
+  </main>
+</body>
+</html>
