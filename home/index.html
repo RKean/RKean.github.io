@@ -9,8 +9,8 @@
   <meta name="description" content="Explore the furnished Type B home design in an interactive 3D model.">
   <title>Type B Home · 3D Tour</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./home.css">
-  <script type="module" src="./home.mjs"></script>
+  <link rel="stylesheet" href="./home.css?v=three1">
+  <script type="module" src="./walk-launch.mjs?v=three1"></script>
 </head>
 <body>
   <main class="wrap">
@@ -21,19 +21,24 @@
     <div class="intro">
       <p class="eyebrow"><span></span> INTERACTIVE ARCHITECTURAL MODEL</p>
       <h1>Type B <i>Home</i></h1>
-      <p class="lede">Step inside the furnished layout, or look down from above to see how the rooms fit together.</p>
+      <p class="lede">Walk through the furnished home with a playable character, or switch to the cutaway and explore from above.</p>
     </div>
     <section aria-label="Type B interactive 3D model" class="experience">
       <div class="stage">
         <img id="poster" class="poster" src="./overview.webp" alt="Angled overhead view of the furnished Type B home">
-        <model-viewer id="house" alt="Interactive furnished Type B home. Use the view buttons to jump between rooms."
-          camera-controls touch-action="pan-y" environment-image="neutral" tone-mapping="neutral"
-          exposure="1.07" shadow-intensity="0.9" shadow-softness="0.68"
-          camera-target="4.19m 0.75m -5.55m" camera-orbit="36deg 45deg 20m"
-          min-camera-orbit="auto 0deg 1.3m" max-camera-orbit="auto 86deg 30m"
-          field-of-view="37deg" min-field-of-view="26deg" max-field-of-view="60deg"
-          interpolation-decay="115" interaction-prompt="none"
-          hidden></model-viewer>
+        <canvas id="house" tabindex="0" aria-label="Interactive Type B home" aria-describedby="control-hint" hidden></canvas>
+        <div id="walk-hud" class="walk-hud" hidden>
+          <div class="walk-badge"><span></span> WALKTHROUGH</div>
+          <div class="touch-controls">
+            <div class="dpad" role="group" aria-label="Movement controls">
+              <button type="button" data-move="forward" aria-label="Walk forward">↑</button>
+              <button type="button" data-move="left" aria-label="Step left">←</button>
+              <button type="button" data-move="back" aria-label="Walk backward">↓</button>
+              <button type="button" data-move="right" aria-label="Step right">→</button>
+            </div>
+            <button class="touch-jump" type="button" data-move="jump">Jump</button>
+          </div>
+        </div>
         <div class="stage-label" aria-hidden="true"><b>FIG. 01</b> <span>TYPE B / V5</span></div>
         <div class="action" id="action">
           <button id="launch" type="button">Explore in 3D <span aria-hidden="true">↗</span></button>
@@ -50,7 +55,12 @@
           <button type="button" data-view="kitchen" aria-pressed="false" disabled>Kitchen</button>
           <button type="button" data-view="bedroom" aria-pressed="false" disabled>Main bedroom</button>
         </div>
-        <span class="hint">Drag to orbit · scroll or pinch to zoom</span>
+        <div class="views play-controls" role="group" aria-label="Experience settings">
+          <button type="button" id="walk" aria-pressed="false" disabled>Walk mode</button>
+          <button type="button" id="perspective" hidden>First person</button>
+          <button type="button" id="light" aria-pressed="false" disabled>Evening light</button>
+        </div>
+        <p class="hint" id="control-hint">Drag to orbit · scroll or pinch to zoom</p>
       </div>
     </section>
     <footer><span>TYPE B <b>·</b> MODEL V5</span><span>Interactive design study, not a construction drawing.</span></footer>
